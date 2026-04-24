@@ -1,0 +1,29 @@
+{
+  "name": "qa-automation-js",
+  "version": "1.0.0",
+  "description": "Playwright JavaScript QA Automation Framework",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test --grep smoke",
+    "test:regression": "npx playwright test --grep regression",
+    "test:login": "npx playwright test tests/test_login.spec.js",
+    "test:dashboard": "npx playwright test tests/test_dashboard.spec.js",
+    "test:flow": "npx playwright test tests/test_login_flow.spec.js",
+    "allure:generate": "npx allure generate allure-results --clean -o allure-report",
+    "allure:serve": "npx allure serve allure-results",
+    "allure:open": "npx allure open allure-report",
+    "test:allure": "npx playwright test && npx allure generate allure-results --clean -o allure-report && npx allure open allure-report",
+    "test:practice": "npx playwright test tests/test_practice_site.spec.js",
+    "test:practice:e2e": "npx playwright test tests/test_practice_site.spec.js --grep E2E",
+    "test:practice:steps": "npx playwright test tests/test_practice_site.spec.js --grep \"Steps 3\""
+  },
+  "dependencies": {
+    "@playwright/test": "^1.44.0",
+    "allure-playwright": "^3.0.0",
+    "allure-js-commons": "^3.0.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.30.0"
+  }
+}
